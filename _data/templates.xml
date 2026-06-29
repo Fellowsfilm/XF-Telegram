@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates>
+  <template type="admin" title="connected_account_provider_smodders_telegram" version_id="2002070" version_string="2.0.2"><![CDATA[<!-- [VersoBit\Telegram:Notification] -->
+<div class="blockMessage blockMessage--iconic blockMessage--important" style="margin-bottom: 0;">
+	<xf:set var="$bot">
+		<a href="tg://resolve?domain=botfather" target="_blank">@BotFather</a>
+	</xf:set>
+
+	{{ phrase('smodders_tgcore.provider_blockMessage', {'bot': $bot}) }}<br />
+	{{ phrase('smodders_tgcore.proxy_message') }}
+</div>
+<!-- /[VersoBit\Telegram:Notification] -->
+
+<!-- [VersoBit\Telegram:BotToken] -->
+<xf:textboxrow name="options[token]" value="{$options.token}"
+	label="{{ phrase('smodders_tgcore.token') }}" hint="{{ phrase('required') }}"
+	explain="{{ phrase('smodders_tgcore.token_explain') }}" />
+<!-- /[VersoBit\Telegram:BotToken] -->]]></template>
+  <template type="admin" title="connected_account_provider_test_smodders_telegram" version_id="2000052" version_string="2.0.0 Release Candidate 2"><![CDATA[<xf:if is="!$providerData">
+	<xf:inforow>
+		{{ phrase('this_will_test_x_connected_account_provider_explain', {'title': $provider.title}) }}
+	</xf:inforow>
+<xf:else />
+	<xf:inforow rowtype="confirm"><strong>{{ phrase('test_passed') }}</strong></xf:inforow>
+	<xf:formrow label="{{ phrase('name') }}">{{ $providerData.get('username') ?: phrase('n_a') }}</xf:formrow>
+	<xf:formrow label="{{ phrase('picture') }}">
+		<xf:if is="$providerData.get('username')">
+			<img src="{$providerData.getAvatar()}" width="48" />
+		<xf:else />
+			{{ phrase('n_a') }}
+		</xf:if>
+	</xf:formrow>
+</xf:if>]]></template>
+  <template type="admin" title="smodders_tgcore__admin_macro" version_id="2001070" version_string="2.0.1"><![CDATA[<xf:macro name="actions" arg-context="!">
+	<!-- [ VersoBit/Telegram:BeforeFirstButton ] -->
+	<xf:button href="{{ link('auth-providers/telegram/verify-connection') }}" overlay="true">
+		{{ phrase('smodders_tgcore.verify_connection') }}
+	</xf:button>
+
+	<xf:button href="{{ link('auth-providers/telegram/get-webhook-info') }}" overlay="true">
+		{{ phrase('smodders_tgcore.get_webhook_info') }}
+	</xf:button>
+
+	<xf:button href="{{ link('auth-providers/telegram/update-webhook-details') }}" overlay="true">
+		{{ phrase('smodders_tgcore.update_webhook_details') }}
+	</xf:button>
+
+	<xf:button href="{{ link('auth-providers/telegram/sync-bot-details') }}" overlay="true">
+		{{ phrase('smodders_tgcore.sync_bot_details') }}
+	</xf:button>
+	<!-- [ VersoBit/Telegram:AfterAllButtons ] -->
+</xf:macro>]]></template>
+  <template type="admin" title="smodders_tgcore__webhook_info" version_id="2001070" version_string="2.0.1"><![CDATA[<xf:title>{{ phrase('smodders_tgcore.get_webhook_info') }}</xf:title>
+
+<div class="block-container">
+	<div class="block-body">
+		<xf:form>
+			<!-- [ VersoBit/Telegram:Error/BeforeWebhookError ] -->
+			<xf:if is="$info.last_error_date > ($xf.time - 86400)">
+				<div class="blockMessage blockMessage--error blockMessage--iconic" style="margin-bottom: 0;">
+					<xf:set var="$time"><xf:date time="$info.last_error_date" /></xf:set>
+
+					<p>{{ phrase('smodders_tgcore.webhook_error_message', {'message': $info.last_error_message}) }}</p>
+					<p>{{ phrase('smodders_tgcore.webhook_error_time', {'time': $time}) }}</p>
+					<p>{{ phrase('smodders_tgcore.webhook_error_expires') }}</p>
+				</div>
+			</xf:if>
+			<!-- [ VersoBit/Telegram:Error/AfterWebhookError ] -->
+
+			<!-- [ VersoBit/Telegram:Misc/WebhookUrl ] -->
+			<xf:textboxrow name="url" label="{{ phrase('url') }}"
+				value="{$info.url}" disabled="true" hint="{{ phrase('smodders_tgcore.if_url_is_not_match') }}" />
+
+			<!-- [ VersoBit/Telegram:Misc/WebhookCustomCertificate ] -->
+			<xf:checkboxrow label="{{ phrase('smodders_tgcore.has_custom_certificate') }}" hint="{{ phrase('smodders_tgcore.has_custom_certificate_explain') }}">
+				<xf:option name="has_custom_certificate" selected="{$info.has_custom_certificate}" disabled="true">{{ phrase('enabled') }}</xf:option>
+			</xf:checkboxrow>
+
+			<!-- [ VersoBit/Telegram:Misc/WebhookPendingUpdateCount ] -->
+			<xf:numberboxrow name="pending_update_count" value="{$info.pending_update_count}" readonly="true"
+				hint="{{ phrase('smodders_tgcore.pending_update_count_explain') }}"
+				label="{{ phrase('smodders_tgcore.pending_update_count') }}" />
+
+			<!-- [ VersoBit/Telegram:Misc/WebhookMaxConnections ] -->
+			<xf:numberboxrow name="pending_update_count" value="{$info.max_connections}" readonly="true"
+				hint="{{ phrase('smodders_tgcore.max_connections_explain') }}"
+				label="{{ phrase('smodders_tgcore.max_connections') }}" />
+		</xf:form>
+	</div>
+</div>]]></template>
+  <template type="admin" title="smodders_tgcore_option_template__actions" version_id="2001070" version_string="2.0.1"><![CDATA[<xf:formrow name="{$inputName}" value="{$option.option_value}"
+	label="{$option.title}"
+	hint="{$hintHtml}"
+	explain="{$explainHtml}">
+
+	<xf:macro name="actions" template="smodders_tgcore__admin_macro" arg-context="addOn_options" />
+</xf:formrow>]]></template>
+  <template type="public" title="connected_account_associated_smodders_telegram" version_id="2000013" version_string="2.0.0 Alpha 3"><![CDATA[<xf:set var="$hasUsername" value="{$providerData.get('username')} == null" />
+<xf:if is="$hasUsername">
+	<a href="{$providerData.getProfileUrl()}" target="_blank">
+		<img src="{$providerData.getAvatar()}" width="48" alt="" />
+	</a>
+</xf:if>
+
+<div>
+	{{ $providerData.get('first_name') }} {{ $providerData.get('last_name') }}
+
+	<xf:if is="$hasUsername">
+		(<a href="{$providerData.getProfileUrl()}">@{{ $providerData.get('username') }}</a>)
+	</xf:if>
+</div>]]></template>
+  <template type="public" title="smodders_tgcore__auth_page" version_id="2002070" version_string="2.0.2"><![CDATA[<div class="blockMessage blockMessage--warning">
+	<div class="Telegram Telegram--cover">
+		<center>
+			{{ phrase('smodders_tgcore.authMethod_direct_text') }}
+			<br />
+
+			<!-- Classic login method: with bot help -->
+			<xf:set var="$botUrl">tg://resolve?domain={$botName}</xf:set>
+			<xf:set var="$loginUrl">{$botUrl}&start=smodders_tgcore__authenticate</xf:set>
+			{{ phrase('smodders_tgcore.login_with_bot', {
+				'botUrl': $botUrl,
+				'loginUrl': $loginUrl
+			}) }}
+		</center>
+	</div>
+</div>
+
+<div class="block">
+	<center>
+		<!-- Prepare settings for widget -->
+		<xf:if is="property('smodders_tgcore__border_radius')">
+			<xf:set var="$radius">data-radius="{{ property('smodders_tgcore__border_radius') }}"</xf:set>
+		<xf:else />
+			<xf:set var="$radius" value="" />
+		</xf:if>
+
+		<script async
+				src="https://telegram.org/js/telegram-widget.js?4"
+				data-telegram-login="{$botName}"
+				data-size="{{ property('smodders_tgcore__button_size') }}"
+				data-auth-url="{$redirectUri}"
+				data-request-access="write"
+				{$radius}
+				data-userpic="{{ property('smodders_tgcore__user_avatar') }}">
+		</script>
+	</center>
+</div>]]></template>
+  <template type="public" title="smodders_tgcore__button.less" version_id="2000051" version_string="2.0.0 Release Candidate 1"><![CDATA[.button,
+a.button
+{
+	&.button--provider
+	{
+		&--smodders_telegram
+		{
+			.m-buttonColorVariation(#587EA3, white);
+			.m-buttonIcon(@fa-var-telegram, .86em);
+		}
+	}
+}]]></template>
+  <template type="public" title="smodders_tgcore__directauth_message" version_id="2000013" version_string="2.0.0 Alpha 3"><![CDATA[{{
+	phrase('smodders_tgcore.direct_message', {
+		'username':	$message.getChat().getUsername(),
+		'title':	$board.title,
+		'url':		$board.url
+	})
+}}]]></template>
+  <template type="public" title="smodders_tgcore__bot_help_message" version_id="3010070" version_string="3.1.0"><![CDATA[{{
+	phrase('smodders_tgcore.bot_help_message', {
+		'title':	$board.title,
+		'url':		$board.url
+	})
+}}]]></template>
+  <template type="public" title="smodders_tgcore__bot_settings_message" version_id="3010070" version_string="3.1.0"><![CDATA[{{
+	phrase('smodders_tgcore.bot_settings_message', {
+		'title':	$board.title,
+		'url':		$board.url
+	})
+}}]]></template>
+  <template type="public" title="sm_tgtfa__message_code" version_id="2000033" version_string="2.0.0 Beta 3"><![CDATA[<xf:macro template="sm_tgtfa__message_macros"
+		  name="header" arg-user="{{ $user }}"
+		  arg-boardUrl="{{ $boardUrl }}" arg-boardTitle="{{ $boardTitle }}" />
+{{
+	phrase('smtgtfa.message_code_confirmation', {
+		'code': '<code>' . $code . '</code>'
+	}) }}]]></template>
+  <template type="public" title="sm_tgtfa__message_macros" version_id="2000010" version_string="2.0.0 Alpha"><![CDATA[<xf:macro name="header" arg-user="!" arg-boardUrl="!" arg-boardTitle="!">
+	{{ phrase('smtgtfa.message_header', {
+		'user_profile':	link('canonical:members', $user),
+		'user_name':	$user.username,
+		'board_url':	$boardUrl,
+		'board_title':	$boardTitle
+	}) }}
+</xf:macro>]]></template>
+  <template type="public" title="sm_tgtfa__message_oneclick" version_id="2000033" version_string="2.0.0 Beta 3"><![CDATA[<xf:macro template="sm_tgtfa__message_macros"
+		  name="header" arg-user="{{ $user }}"
+		  arg-boardUrl="{{ $boardUrl }}" arg-boardTitle="{{ $boardTitle }}" />
+{{ phrase('smtgtfa.message_button_confirmation') }}]]></template>
+  <template type="public" title="sm_tgtfa__view_code" version_id="2000010" version_string="2.0.0 Alpha"><![CDATA[<xf:inforow>{{ phrase('smtgtfa.code_sended') }}</xf:inforow>
+
+<xf:textboxrow name="code"
+               autofocus="autofocus"
+               label="{{ phrase('smtgtfa.confirmation_code') }}" />]]></template>
+  <template type="public" title="sm_tgtfa__view_oneclick" version_id="2000031" version_string="2.0.0 Beta 1"><![CDATA[<xf:inforow rowclass="js-telegramLoginApprovalRow">
+	{{
+		phrase('smtgtfa.buttons_login_info', {
+			'logout': link('logout', null, {
+				't': csrf_token()
+			})
+		})
+	}}
+</xf:inforow>
+
+<xf:js>
+	jQuery.extend(XF.phrases, {
+		smtgtfa_denied: "{{ phrase('smtgtfa.denied')|escape('js') }}",
+		smtgtfa_success: "{{ phrase('smtgtfa.success')|escape('js') }}"
+	});
+</xf:js>
+<xf:js src="VersoBit/Telegram/buttons.js" min="1" />]]></template>
+</templates>

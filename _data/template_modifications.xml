@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<template_modifications>
+  <modification type="public" template="core.less" modification_key="smodders_tgcore__button_less" description="Append styles for Telegram Login Button" execution_order="10" enabled="1" action="str_replace">
+    <find><![CDATA[{{ include('core_button.less') }}]]></find>
+    <replace><![CDATA[$0
+{{ include('smodders_tgcore__button.less') }}]]></replace>
+  </modification>
+  <modification type="public" template="account_preferences" modification_key="smodders_tgnotifications__email_conversations" description="Add a checkbox for subscribing conversations on E-Mail" execution_order="500011" enabled="1" action="str_replace">
+    <find><![CDATA[<xf:if is="$alertOptOuts is not empty">]]></find>
+    <replace><![CDATA[<xf:if is="$smtgn_canReceive">
+	<xf:checkboxrow label="">
+		<xf:option name="option[smodders_tgnotifications_on_conversation]" checked="{$xf.visitor.Option.smodders_tgnotifications_on_conversation}"
+				   label="{{ phrase('smodders_tgnotifications.watch_conversation') }}" />
+	</xf:checkboxrow>
+<xf:else />
+	<xf:hiddenval name="option[push_on_conversation]">{$xf.visitor.Option.smodders_tgnotifications_on_conversation}</xf:hiddenval>
+</xf:if>
+
+$0]]></replace>
+  </modification>
+  <modification type="public" template="account_preferences" modification_key="smtgn__account_cache" description="Adds the canReceiveTelegramNotifications() to variables" execution_order="500009" enabled="1" action="str_replace">
+    <find><![CDATA[<xf:wrap template="account_wrapper" />]]></find>
+    <replace><![CDATA[$0
+<xf:set var="$smtgn_canReceive" value="{{ $xf.visitor.canReceiveTelegramNotifications() }}" />]]></replace>
+  </modification>
+  <modification type="public" template="account_preferences" modification_key="smtgn__account_tgnotifications" description="Add settings for Telegram Notifications" execution_order="500010" enabled="1" action="preg_replace">
+    <find><![CDATA[/<xf:if is="\$canPush">.*?<\/xf:if>/s]]></find>
+    <replace><![CDATA[$0
+<xf:if is="$smtgn_canReceive">
+	<li class="notificationChoices-choice notificationChoices-choice--smtgn">
+		<xf:checkbox standalone="true">
+			<xf:option name="smtgn_notifications[{$contentType}_{$action}]"
+					   checked="{{ $xf.visitor.Option.doesReceiveTelegram($contentType, $action) }}"
+					   label="{{ phrase('con_acc.smodders_telegram') }}"
+					   dependent="" />
+		</xf:checkbox>
+	</li>
+</xf:if>]]></replace>
+  </modification>
+</template_modifications>

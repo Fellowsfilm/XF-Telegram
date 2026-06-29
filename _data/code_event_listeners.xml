@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<code_event_listeners>
+  <listener event_id="app_setup" execute_order="10" callback_class="VersoBit\Telegram\Listener" callback_method="app_setup" active="1" description="Add a new element in app container"/>
+  <listener event_id="import_importer_classes" execute_order="10" callback_class="VersoBit\Telegram\Listener" callback_method="import_importer_classes" active="1" description="Add a importer from old Add-On version"/>
+  <listener event_id="smodders_tgcore__client_setup" execute_order="10" callback_class="VersoBit\Telegram\Listener" callback_method="smodders_tgcore__client_setup" active="1" description="Add message listener for Direct auth"/>
+  <listener event_id="entity_post_save" execute_order="10" callback_class="VersoBit\Telegram\Listener" callback_method="entity_post_save" active="1" hint="XF\Entity\UserAlert" description="Listen all alert and sends required to Telegram"/>
+</code_event_listeners>

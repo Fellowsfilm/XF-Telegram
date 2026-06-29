@@ -1,0 +1,17 @@
+{
+    "name": "versobit/xenforo-telegram",
+    "description": "VersoBit maintained Telegram integration for XenForo.",
+    "type": "xenforo-addon",
+    "license": "proprietary",
+    "require": {
+        "phptg/bot-api": "^0.21"
+    },
+    "autoload": {
+        "psr-4": {
+            "TelegramBot\\Api\\": "Compat/TelegramBot/Api/"
+        }
+    },
+    "config": {
+        "allow-plugins": {}
+    }
+}

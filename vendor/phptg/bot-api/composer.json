@@ -1,0 +1,84 @@
+{
+    "name": "phptg/bot-api",
+    "description": "PHP library for working with Telegram API",
+    "license": "BSD-3-Clause",
+    "type": "library",
+    "keywords": [
+        "telegram",
+        "bot",
+        "api"
+    ],
+    "authors": [
+        {
+            "name": "Sergei Predvoditelev",
+            "homepage": "https://predvoditelev.ru"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/phptg/bot-api/issues?state=open",
+        "chat": "https://t.me/predvoditelev_chat",
+        "source": "https://github.com/phptg/bot-api"
+    },
+    "funding": [
+        {
+            "type": "cloudtips",
+            "url": "https://pay.cloudtips.ru/p/192ce69b"
+        },
+        {
+            "type": "boosty",
+            "url": "https://boosty.to/vjik"
+        }
+    ],
+    "require": {
+        "php-64bit": "8.2 - 8.5"
+    },
+    "require-dev": {
+        "ext-curl": "*",
+        "bamarni/composer-bin-plugin": "^1.9.1",
+        "php-http/curl-client": "^2.4.0",
+        "phpunit/phpunit": "^11.5.55",
+        "psr/log": "^3.0.2",
+        "yiisoft/files": "^2.1",
+        "yiisoft/test-support": "^3.2.0"
+    },
+    "suggest": {
+        "ext-curl": "To use `CurlTransport`.",
+        "psr/log": "To log requests to Telegram Bot API and response handling errors."
+    },
+    "autoload": {
+        "psr-4": {
+            "Phptg\\BotApi\\": "src"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Phptg\\BotApi\\Tests\\": "tests"
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "bamarni/composer-bin-plugin": true,
+            "composer/package-versions-deprecated": true,
+            "infection/extension-installer": true,
+            "php-http/discovery": false
+        },
+        "sort-packages": true
+    },
+    "extra": {
+        "bamarni-bin": {
+            "bin-links": true,
+            "forward-command": true,
+            "target-directory": "tools"
+        }
+    },
+    "scripts": {
+        "coverage": "phpunit --coverage-html=runtime/coverage",
+        "cs-fix": "php-cs-fixer fix",
+        "dependency-analyser": "composer-dependency-analyser",
+        "infection": "infection --threads=max",
+        "psalm": "psalm",
+        "rector": "rector",
+        "test": "phpunit --display-deprecations",
+        "test-real": "phpunit --group=realApi"
+    }
+}

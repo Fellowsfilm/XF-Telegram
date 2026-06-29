@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style_properties>
+  <style_property property_name="smodders_tgcore__border_radius" group_name="smodders_tgcore__style_group" title="Custom Corner Radius" description="Input here corner radius. If 0, widget will use default value." property_type="value" value_type="number" value_group="loginWidget" display_order="110">
+    <value>"0"</value>
+  </style_property>
+  <style_property property_name="smodders_tgcore__button_size" group_name="smodders_tgcore__style_group" title="Button size" description="Select the size for login button." property_type="value" value_type="select" value_group="loginWidget" display_order="120">
+    <value_parameters>small={{ phrase('smodders_tgcore.button_size__small') }}
+medium={{ phrase('smodders_tgcore.button_size__medium') }}
+large={{ phrase('smodders_tgcore.button_size__large') }}</value_parameters>
+    <value>"large"</value>
+  </style_property>
+  <style_property property_name="smodders_tgcore__user_avatar" group_name="smodders_tgcore__style_group" title="User Avatar" description="Show user avatar in login widget?" property_type="value" value_type="boolean" value_group="loginWidget" display_order="130">
+    <value>1</value>
+  </style_property>
+</style_properties>

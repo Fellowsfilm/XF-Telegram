@@ -1,0 +1,48 @@
+<?php
+
+/**
+ * This file is a part of [Telegram] Core.
+ * All rights reserved.
+ *
+ * Developed by SourceModders.
+ */
+
+namespace VersoBit\Telegram\Cron;
+
+
+use VersoBit\Telegram\Service\WebHook;
+
+class LongPoll
+{
+    public static function process()
+    {
+        $app = \XF::app();
+        if ($app->options()->smodders_tgcore__updateMode != 'longpoll')
+        {
+            return;
+        }
+
+        $registry = $app->registry();
+
+        // Get offset.
+        $offset = $registry->get('smodders_tgcore.lpOffset');
+        if (!$offset)
+        {
+            $offset = 0;
+        }
+
+        /** @var \TelegramBot\Api\Client $telegramApi */
+        $telegramClient = $app->get('smodders.telegram')->client();
+
+        // Handle updates.
+        $updates = $telegramClient->getUpdates($offset, 55, 1, json_encode(WebHook::allowedUpdates()));
+        foreach ($updates as $update)
+        {
+            $telegramClient->handle([$update]);
+            $offset = $update->getUpdateId() + 1;
+        }
+
+        // Set offset.
+        $registry->set('smodders_tgcore.lpOffset', $offset);
+    }
+}

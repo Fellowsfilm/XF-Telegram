@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<code_events>
+  <event event_id="smodders_tgcore__api_setup"><![CDATA[<p>Called after the Telegram API <code>\TelegramBot\Api\BotApi</code> object is created.</p>
+
+<p>Callback signature:</p>
+<blockquote><code><em>\TelegramBot\Api\BotApi</em> $api</code></blockquote>
+
+<p>Arguments:</p>
+<ol>
+	<li><code><em>\TelegramBot\Api\BotApi</em> $api</code> - Telegram Bot API.</li>
+</ol>]]></event>
+  <event event_id="smodders_tgcore__client_setup"><![CDATA[<p>Called after the Telegram API Client <code>\TelegramBot\Api\Client</code> object is created.</p>
+
+<p>Callback signature:</p>
+<blockquote><code><em>\TelegramBot\Api\Client</em> $client</code></blockquote>
+
+<p>Arguments:</p>
+<ol>
+	<li><code><em>\TelegramBot\Api\Client</em> $client</code> - Telegram Bot API Client.</li>
+</ol>]]></event>
+</code_events>

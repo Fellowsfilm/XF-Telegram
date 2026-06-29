@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style_property_groups>
+  <style_property_group group_name="smodders_tgcore__style_group" title="Telegram" description="All style options related with Telegram integration (such as login widget for OAuth)" display_order="15000"/>
+</style_property_groups>

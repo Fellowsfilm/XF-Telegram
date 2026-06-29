@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<options>
+  <option option_id="smodders_tgcore__actions" edit_format="template" data_type="string" advanced="0">
+    <default_value/>
+    <edit_format_params>smodders_tgcore_option_template__actions</edit_format_params>
+    <relation group_id="smodders_telegram" display_order="5"/>
+  </option>
+  <option option_id="smodders_tgcore__proxy" edit_format="textbox" data_type="string" advanced="0">
+    <default_value/>
+    <relation group_id="smodders_telegram" display_order="50"/>
+  </option>
+  <option option_id="smodders_tgcore__updateMode" edit_format="radio" data_type="string" validation_class="VersoBit\Telegram\Option\UpdateMode" validation_method="verifyMode" advanced="0">
+    <default_value>none</default_value>
+    <edit_format_params>none={{ phrase('smodders_tgcore.updateMode_none') }}
+longpoll={{ phrase('smodders_tgcore.updateMode_longpoll') }}
+webhook={{ phrase('smodders_tgcore.updateMode_webhook') }}</edit_format_params>
+    <relation group_id="smodders_telegram" display_order="100"/>
+  </option>
+  <option option_id="smodders_tgcore__webHookProxy" edit_format="textbox" data_type="string" validation_class="VersoBit\Telegram\Option\Proxy" validation_method="verifyMode" advanced="0">
+    <default_value/>
+    <relation group_id="smodders_telegram" display_order="75"/>
+  </option>
+  <option option_id="smodders_tgcore__webhookMaxConnections" edit_format="spinbox" data_type="unsigned_integer" validation_class="VersoBit\Telegram\Option\WebhookMaxConnections" validation_method="verifyOption" advanced="0">
+    <default_value>40</default_value>
+    <relation group_id="smodders_telegram" display_order="80"/>
+  </option>
+  <option option_id="smodders_tgcore__dropPendingUpdates" edit_format="onoff" data_type="boolean" advanced="0">
+    <default_value>0</default_value>
+    <relation group_id="smodders_telegram" display_order="85"/>
+  </option>
+  <option option_id="smtgn_enabled" edit_format="onoff" data_type="boolean">
+    <default_value>0</default_value>
+    <relation group_id="smodders_telegram" display_order="10010"/>
+  </option>
+</options>

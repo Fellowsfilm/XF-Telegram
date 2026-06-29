@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<phrases>
+  <phrase title="con_acc.smodders_telegram" version_id="2000011" version_string="2.0.0 Alpha 1" global_cache="1"><![CDATA[Telegram]]></phrase>
+  <phrase title="con_acc_desc.smodders_telegram" version_id="2000011" version_string="2.0.0 Alpha 1"><![CDATA[]]></phrase>
+  <phrase title="cron_entry.smodders_tgcore__longpoll" version_id="2000013" version_string="2.0.0 Alpha 3"><![CDATA[[Telegram] LongPoll]]></phrase>
+  <phrase title="option.smodders_tgcore__actions" version_id="2001070" version_string="2.0.1"><![CDATA[Actions]]></phrase>
+  <phrase title="option.smodders_tgcore__proxy" version_id="2000012" version_string="2.0.0 Alpha 2"><![CDATA[Proxy connection string]]></phrase>
+  <phrase title="option.smodders_tgcore__updateMode" version_id="2000013" version_string="2.0.0 Alpha 3"><![CDATA[Update Mode]]></phrase>
+  <phrase title="option.smodders_tgcore__dropPendingUpdates" version_id="3010070" version_string="3.1.0"><![CDATA[Drop pending updates when syncing webhook]]></phrase>
+  <phrase title="option.smodders_tgcore__webhookMaxConnections" version_id="3010070" version_string="3.1.0"><![CDATA[Webhook max connections]]></phrase>
+  <phrase title="option.smodders_tgcore__webHookProxy" version_id="2000013" version_string="2.0.0 Alpha 3"><![CDATA[WebHook Proxy]]></phrase>
+  <phrase title="option_explain.smodders_tgcore__actions" version_id="2001070" version_string="2.0.1"><![CDATA[]]></phrase>
+  <phrase title="option_explain.smodders_tgcore__proxy" version_id="2000013" version_string="2.0.0 Alpha 3"><![CDATA[If your hosting provider blocks outcoming connections to Telegram - you need proxy. Here you can put connection string to proxy. More details about "connection string" you can find <a href="https://curl.haxx.se/libcurl/c/CURLOPT_PROXY.html">here</a>.]]></phrase>
+  <phrase title="option_explain.smodders_tgcore__updateMode" version_id="2000013" version_string="2.0.0 Alpha 3"><![CDATA[This compels plugin receiving all bot updates from Telegram, like messages from users.]]></phrase>
+  <phrase title="option_explain.smodders_tgcore__dropPendingUpdates" version_id="3010070" version_string="3.1.0"><![CDATA[When enabled, Telegram will discard queued bot updates the next time webhook details are updated or the webhook is disabled. Leave this off unless the queue is stale or overloaded.]]></phrase>
+  <phrase title="option_explain.smodders_tgcore__webhookMaxConnections" version_id="3010070" version_string="3.1.0"><![CDATA[Maximum simultaneous HTTPS connections Telegram may use for webhook delivery. Telegram accepts values from 1 to 100 and uses 40 by default.]]></phrase>
+  <phrase title="option_explain.smodders_tgcore__webHookProxy" version_id="2000013" version_string="2.0.0 Alpha 3"><![CDATA[If your hosting provider blocks incoming connections from Telegram, and you want use WebHook - you need web script for proxying webhooks. <br />
+Leave empty, if you can handle webhook connections directly.]]></phrase>
+  <phrase title="option_group.smodders_telegram" version_id="2000012" version_string="2.0.0 Alpha 2"><![CDATA[Telegram]]></phrase>
+  <phrase title="option_group_description.smodders_telegram" version_id="2000012" version_string="2.0.0 Alpha 2"><![CDATA[]]></phrase>
+  <phrase title="smodders_tgcore.accounts" version_id="2000055" version_string="2.0.0 Release Candidate 5"><![CDATA[Telegram Accounts]]></phrase>
+  <phrase title="smodders_tgcore.authMethod_direct_text" version_id="2002070" version_string="2.0.2"><![CDATA[Since Telegram does not provide a direct API for authorization, it is necessary to click manually on the button below.]]></phrase>
+  <phrase title="smodders_tgcore.bot_help_message" version_id="3010070" version_string="3.1.0"><![CDATA[<b>{title}</b> Telegram integration is ready.
+
+Use this bot to log in, link your forum account, approve two-step verification requests, and receive forum notifications.]]></phrase>
+  <phrase title="smodders_tgcore.bot_settings_message" version_id="3010070" version_string="3.1.0"><![CDATA[Use the button below to manage your <b>{title}</b> account preferences, including Telegram notifications.]]></phrase>
+  <phrase title="smodders_tgcore.button_size__large" version_id="2000013" version_string="2.0.0 Alpha 3" global_cache="1"><![CDATA[Large]]></phrase>
+  <phrase title="smodders_tgcore.button_size__medium" version_id="2000013" version_string="2.0.0 Alpha 3" global_cache="1"><![CDATA[Medium]]></phrase>
+  <phrase title="smodders_tgcore.button_size__small" version_id="2000013" version_string="2.0.0 Alpha 3" global_cache="1"><![CDATA[Small]]></phrase>
+  <phrase title="smodders_tgcore.direct_message" version_id="2000051" version_string="2.0.0 Release Candidate 1" global_cache="1"><![CDATA[<b>{username}</b>, you invited to login on <a href="{url}">{title}</a> with Telegram.
+
+To continue, just press button below this message and confirm log in on site.]]></phrase>
+  <phrase title="smodders_tgcore.failure_connection" version_id="2001070" version_string="2.0.1"><![CDATA[Connection to Telegram API is failed. {message}]]></phrase>
+  <phrase title="smodders_tgcore.get_webhook_info" version_id="2001070" version_string="2.0.1"><![CDATA[View WebHook info]]></phrase>
+  <phrase title="smodders_tgcore.has_custom_certificate" version_id="2001070" version_string="2.0.1"><![CDATA[Has custom certificate]]></phrase>
+  <phrase title="smodders_tgcore.has_custom_certificate_explain" version_id="2001070" version_string="2.0.1"><![CDATA[If web-server uses custom TLS certificate (confirmed by untrusted CA), Telegram requires send certificate. If certificate sended when webhook url set - this checkbox will be activated.]]></phrase>
+  <phrase title="smodders_tgcore.if_url_is_not_match" version_id="2001070" version_string="2.0.1"><![CDATA[If URL is not matching with your current board address or webhook proxy - you need update webhook details in options.]]></phrase>
+  <phrase title="smodders_tgcore.invalid_hash" version_id="2000054" version_string="2.0.0 Release Candidate 4"><![CDATA[Telegram received invalid hash. Please, try again.]]></phrase>
+  <phrase title="smodders_tgcore.invalid_token" version_id="2000012" version_string="2.0.0 Alpha 2" global_cache="1"><![CDATA[Invalid access token for bot.]]></phrase>
+  <phrase title="smodders_tgcore.invalid_webhook_url" version_id="2001070" version_string="2.0.1"><![CDATA[Invalid WebHook URL. Telegram requires WebHook with HTTPS encryption (TLS1.0+; SSLV2/3 is not supported).]]></phrase>
+  <phrase title="smodders_tgcore.login_with_bot" version_id="2002070" version_string="2.0.2"><![CDATA[If you don't see button, you may authorize from Telegram client. Just <a href="{botUrl}">open dialog with bot</a> and send <code>/auth</code> command, or <a href="{loginUrl}">click this link</a>.]]></phrase>
+  <phrase title="smodders_tgcore.max_connections" version_id="2001070" version_string="2.0.1"><![CDATA[Max connections]]></phrase>
+  <phrase title="smodders_tgcore.max_connections_explain" version_id="2001070" version_string="2.0.1"><![CDATA[Maximum connection count used by Telegram for delivering updates to add-on.]]></phrase>
+  <phrase title="smodders_tgcore.no_token" version_id="2001070" version_string="2.0.1"><![CDATA[No token is provided.]]></phrase>
+  <phrase title="smodders_tgcore.pending_update_count" version_id="2001070" version_string="2.0.1"><![CDATA[Pending update count]]></phrase>
+  <phrase title="smodders_tgcore.pending_update_count_explain" version_id="2001070" version_string="2.0.1"><![CDATA[If Telegram has any data for handling by bot (in this case, by add-on), this number not be equal 0.]]></phrase>
+  <phrase title="smodders_tgcore.previous_installation_not_found" version_id="2000055" version_string="2.0.0 Release Candidate 5" global_cache="1"><![CDATA[Previous installation [Telegram] Core cannot be found in database.]]></phrase>
+  <phrase title="smodders_tgcore.previous_installation_too_old" version_id="2000055" version_string="2.0.0 Release Candidate 5" global_cache="1"><![CDATA[Previous installation of [Telegram] Core found, but too old. Minimal required version for importing - {required}.]]></phrase>
+  <phrase title="smodders_tgcore.provider_blockMessage" version_id="2000011" version_string="2.0.0 Alpha 1" global_cache="1"><![CDATA[You need create own bot in Telegram. You can do it with {bot} help.]]></phrase>
+  <phrase title="smodders_tgcore.proxy_message" version_id="2001070" version_string="2.0.1"><![CDATA[If Telegram is unavailable on your server - you can setup proxy settings.]]></phrase>
+  <phrase title="smodders_tgcore.token" version_id="2000011" version_string="2.0.0 Alpha 1" global_cache="1"><![CDATA[Token]]></phrase>
+  <phrase title="smodders_tgcore.token_explain" version_id="2000011" version_string="2.0.0 Alpha 1" global_cache="1"><![CDATA[HTTP access token used for accessing Telegram Bot API.]]></phrase>
+  <phrase title="smodders_tgcore.updateMode_longpoll" version_id="2000013" version_string="2.0.0 Alpha 3" global_cache="1"><![CDATA[Use Cron Job<br />
+Forum manually gets all updates when it's necessary and by Cron Job.]]></phrase>
+  <phrase title="smodders_tgcore.updateMode_none" version_id="2000013" version_string="2.0.0 Alpha 3" global_cache="1"><![CDATA[Don't receive]]></phrase>
+  <phrase title="smodders_tgcore.updateMode_webhook" version_id="2000013" version_string="2.0.0 Alpha 3" global_cache="1"><![CDATA[Use Webhook (requires HTTPS)<br />
+Telegram manually sends updates on your forum.]]></phrase>
+  <phrase title="smodders_tgcore.sync_bot_details" version_id="3010070" version_string="3.1.0"><![CDATA[Sync bot commands]]></phrase>
+  <phrase title="smodders_tgcore.update_webhook_details" version_id="2001070" version_string="2.0.1"><![CDATA[Update Webhook details]]></phrase>
+  <phrase title="smodders_tgcore.verify_connection" version_id="2001070" version_string="2.0.1"><![CDATA[Verify connection]]></phrase>
+  <phrase title="smodders_tgcore.webhook_max_connections_error" version_id="3010070" version_string="3.1.0"><![CDATA[Webhook max connections must be between 1 and 100.]]></phrase>
+  <phrase title="smodders_tgcore.webhook_update_failed" version_id="3010070" version_string="3.1.0"><![CDATA[Telegram webhook details could not be updated. Check the server error log for the Telegram API response.]]></phrase>
+  <phrase title="smodders_tgcore.webhook_error_expires" version_id="2001070" version_string="2.0.1"><![CDATA[This error will be automatically hidden 1 day after receiving.]]></phrase>
+  <phrase title="smodders_tgcore.webhook_error_message" version_id="2001070" version_string="2.0.1"><![CDATA[Received error from Telegram when pushing update by webhook method: {message}]]></phrase>
+  <phrase title="smodders_tgcore.webhook_error_time" version_id="2001070" version_string="2.0.1"><![CDATA[Received: {time}]]></phrase>
+  <phrase title="style_prop.smodders_tgcore__border_radius" version_id="2000013" version_string="2.0.0 Alpha 3"><![CDATA[Custom Corner Radius]]></phrase>
+  <phrase title="style_prop.smodders_tgcore__button_size" version_id="2000013" version_string="2.0.0 Alpha 3"><![CDATA[Button size]]></phrase>
+  <phrase title="style_prop.smodders_tgcore__user_avatar" version_id="2000013" version_string="2.0.0 Alpha 3"><![CDATA[User Avatar]]></phrase>
+  <phrase title="style_prop_desc.smodders_tgcore__border_radius" version_id="2000013" version_string="2.0.0 Alpha 3"><![CDATA[Input here corner radius. If 0, widget will use default value.]]></phrase>
+  <phrase title="style_prop_desc.smodders_tgcore__button_size" version_id="2000013" version_string="2.0.0 Alpha 3"><![CDATA[Select the size for login button.]]></phrase>
+  <phrase title="style_prop_desc.smodders_tgcore__user_avatar" version_id="2000013" version_string="2.0.0 Alpha 3"><![CDATA[Show user avatar in login widget?]]></phrase>
+  <phrase title="style_prop_group.smodders_tgcore__style_group" version_id="2000013" version_string="2.0.0 Alpha 3"><![CDATA[Telegram]]></phrase>
+  <phrase title="style_prop_group_desc.smodders_tgcore__style_group" version_id="2000013" version_string="2.0.0 Alpha 3"><![CDATA[All style options related with Telegram integration (such as login widget for OAuth)]]></phrase>
+  <phrase title="option.smtgn_enabled" version_id="2000010" version_string="2.0.0 Alpha"><![CDATA[Enable notifications]]></phrase>
+  <phrase title="option_explain.smtgn_enabled" version_id="2000010" version_string="2.0.0 Alpha"><![CDATA[]]></phrase>
+  <phrase title="permission.smtgn_smtgn_use" version_id="2000010" version_string="2.0.0 Alpha"><![CDATA[Receive notifications in Telegram]]></phrase>
+  <phrase title="smodders_tgnotifications.watch_conversation" version_id="2000010" version_string="2.0.0 Alpha" global_cache="1"><![CDATA[Receive Telegram notification when a new conversation message is received]]></phrase>
+  <phrase title="smodders_tgtwofactor.you_dont_have_account" version_id="2000010" version_string="2.0.0 Alpha"><![CDATA[You don't have a connected Telegram Account for adding this Two Factor Authorization Provider.]]></phrase>
+  <phrase title="smtgtfa.buttons_login_info" version_id="2000010" version_string="2.0.0 Alpha"><![CDATA[We have sent a message to your Telegram. Once you have approved it, you will be logged in.<br />
+<br />If you do not, or cannot, receive the notification, you may <a href="{logout}">log out</a> or try another method.]]></phrase>
+  <phrase title="smtgtfa.callback_approved" version_id="3010070" version_string="3.1.0"><![CDATA[Approved.]]></phrase>
+  <phrase title="smtgtfa.callback_denied" version_id="3010070" version_string="3.1.0"><![CDATA[Denied.]]></phrase>
+  <phrase title="smtgtfa.callback_invalid" version_id="3010070" version_string="3.1.0"><![CDATA[This approval request is no longer valid.]]></phrase>
+  <phrase title="smtgtfa.code_sended" version_id="2000010" version_string="2.0.0 Alpha"><![CDATA[We sent the code to Telegram.]]></phrase>
+  <phrase title="smtgtfa.confirmation_code" version_id="2000010" version_string="2.0.0 Alpha"><![CDATA[Confirmation code from the PM]]></phrase>
+  <phrase title="smtgtfa.denied" version_id="2000010" version_string="2.0.0 Alpha"><![CDATA[The approval request was denied so we cannot log you in at this time.]]></phrase>
+  <phrase title="smtgtfa.message_button_confirmation" version_id="2000010" version_string="2.0.0 Alpha"><![CDATA[To authorize this request, press button <b>Accept</b>.]]></phrase>
+  <phrase title="smtgtfa.message_code_confirmation" version_id="2000010" version_string="2.0.0 Alpha"><![CDATA[To authorize this request, copy next code and insert on page:
+{code}]]></phrase>
+  <phrase title="smtgtfa.message_header" version_id="2000010" version_string="2.0.0 Alpha"><![CDATA[<a href="{user_profile}">{user_name}</a>, we received a request to log in on <a href="{board_url}">{board_title}</a> with your Telegram Account.]]></phrase>
+  <phrase title="smtgtfa.success" version_id="2000010" version_string="2.0.0 Alpha"><![CDATA[The approval request was successful and you have logged in successfully.]]></phrase>
+  <phrase title="tfa.smtgtfa_click" version_id="2000010" version_string="2.0.0 Alpha" global_cache="1"><![CDATA[Authorization via Telegram Button]]></phrase>
+  <phrase title="tfa.smtgtfa_code" version_id="2000010" version_string="2.0.0 Alpha"><![CDATA[Verification code via Telegram]]></phrase>
+  <phrase title="tfa_desc.smtgtfa_click" version_id="2000010" version_string="2.0.0 Alpha" global_cache="1"><![CDATA[This will send a confirmation button via Telegram to verify your login. Other two-step verification methods should be chosen over this if possible.]]></phrase>
+  <phrase title="tfa_desc.smtgtfa_code" version_id="2000010" version_string="2.0.0 Alpha" global_cache="1"><![CDATA[This will send a code via Telegram to verify your login. Other two-step verification methods should be chosen over this if possible.]]></phrase>
+</phrases>

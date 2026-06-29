@@ -1,0 +1,23 @@
+{
+    "legacy_addon_id": "",
+    "title": "[VersoBit] Telegram",
+    "description": "Maintained Telegram login, notification, and two-factor integration for XenForo.",
+    "version_id": 3010270,
+    "version_string": "3.1.2",
+    "dev": "VersoBit",
+    "dev_url": "https://versobit.dev",
+    "faq_url": "",
+    "support_url": "https://support.versobit.dev",
+    "extra_urls": {
+        "GitHub Repo": "https://github.com/Fellowsfilm/XF-Telegram",
+        "Report An Issue": "https://github.com/Fellowsfilm/XF-Telegram/issues"
+    },
+    "require": {
+        "XF": [
+            2010010,
+            "XenForo v2.1.0+"
+        ]
+    },
+    "icon": "fa-telegram fab",
+    "composer_autoload": "vendor/composer"
+}

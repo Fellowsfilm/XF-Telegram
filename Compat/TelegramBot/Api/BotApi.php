@@ -63,18 +63,21 @@ class BotApi
         $data = $this->prepareData($data ?: []);
 
         try {
-            $result = $this->api->call(new CustomMethod((string) $method, $data));
+            $result = $this->api instanceof LegacyApi
+                ? $this->api->call((string) $method, $data)
+                : $this->api->call(new CustomMethod((string) $method, $data));
         } catch (TelegramParseResultException $e) {
             throw new InvalidJsonException($e->getMessage(), (int) $e->getCode(), $e);
         } catch (\Throwable $e) {
             throw new HttpException($e->getMessage(), (int) $e->getCode(), $e);
         }
 
-        if ($result instanceof FailResult) {
+        if ($result instanceof FailResult || $result instanceof LegacyFailure) {
+            $status = $result instanceof FailResult ? $result->response->statusCode : $result->statusCode;
             $message = $result->description ?: 'Telegram Bot API request failed.';
-            $code = $result->errorCode ?: $result->response->statusCode;
+            $code = $result->errorCode ?: $status;
 
-            if ($result->response->statusCode >= 400) {
+            if ($status >= 400) {
                 throw new HttpException($message, $code, null, $this->objectToArray($result->parameters));
             }
 
@@ -190,14 +193,13 @@ class BotApi
 
     protected function rebuildApi()
     {
-        $transport = null;
-        if ($this->proxy || $this->curlOptions) {
-            $transport = new CurlTransport(
-                new ApacheMimeTypeResolver(),
-                new ProxyCurl($this->proxy, $this->curlOptions)
-            );
+        $curl = $this->proxy || $this->curlOptions ? new ProxyCurl($this->proxy, $this->curlOptions) : null;
+        if (PHP_VERSION_ID < 80200) {
+            $this->api = new LegacyApi($this->token, $this->baseUrl, $curl);
+            return;
         }
 
+        $transport = $curl ? new CurlTransport(new ApacheMimeTypeResolver(), $curl) : null;
         $this->api = new TelegramBotApi($this->token, $this->baseUrl, $transport);
     }
 

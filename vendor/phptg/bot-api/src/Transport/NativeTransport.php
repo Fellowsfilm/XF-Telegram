@@ -90,8 +90,6 @@ final readonly class NativeTransport implements TransportInterface
 
     private function send(string $url, array $options): ApiResponse
     {
-        global $http_response_header;
-
         $options['ignore_errors'] = true;
 
         $context = stream_context_create(['http' => $options]);
@@ -110,13 +108,12 @@ final readonly class NativeTransport implements TransportInterface
             restore_error_handler();
         }
 
-        /**
-         * @psalm-var non-empty-list<string> $http_response_header
-         * @see https://www.php.net/manual/reserved.variables.httpresponseheader.php
-         */
+        $responseHeaders = function_exists('http_get_last_response_headers')
+            ? http_get_last_response_headers()
+            : ($http_response_header ?? []);
 
         return new ApiResponse(
-            $this->parseStatusCode($http_response_header),
+            $this->parseStatusCode($responseHeaders ?? []),
             $body,
         );
     }
@@ -161,11 +158,11 @@ final readonly class NativeTransport implements TransportInterface
     }
 
     /**
-     * @psalm-param non-empty-list<string> $headers
+     * @psalm-param list<string> $headers
      */
     private function parseStatusCode(array $headers): int
     {
-        return preg_match('/HTTP\/\d+\.\d+ (\d+)/', $headers[0], $matches)
+        return preg_match('/HTTP\/\d+\.\d+ (\d+)/', $headers[0] ?? '', $matches)
             ? (int) $matches[1]
             : 0;
     }

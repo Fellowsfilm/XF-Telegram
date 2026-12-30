@@ -52,57 +52,39 @@ if (!extension_loaded('curl')) {
         throw new RuntimeException('Expected initialization failure.');
     }
 
-    final class OfflineStream
-    {
-        public $context;
-        public static int $status = 200;
-        private string $body;
-
-        public function stream_open($url, $mode, $options, &$opened): bool
-        {
-            $http = stream_context_get_options($this->context)['http'];
-            same('https://api.telegram.org/botoffline/getWebhookInfo', $url);
-            same('POST', $http['method']);
-            same('[]', $http['content']);
-            same(true, $http['ignore_errors']);
-            $GLOBALS['http_response_header'] = ['HTTP/1.1 ' . self::$status];
-            $this->body = self::$status === 200 ? '{"ok":true,"result":9}' : '{"ok":false}';
-            return true;
-        }
-
-        public function stream_read($count): string
-        {
-            $body = $this->body;
-            $this->body = '';
-            return $body;
-        }
-
-        public function stream_stat(): array
-        {
-            return [];
-        }
-
-        public function stream_eof(): bool
-        {
-            return $this->body === '';
-        }
+    // A wrapper mock cannot populate PHP's per-request HTTP response headers.
+    $server = proc_open([PHP_BINARY, '-n', __DIR__ . '/stream-server.php'], [1 => ['pipe', 'w']], $pipes);
+    if (!is_resource($server)) {
+        throw new RuntimeException('Could not start the loopback HTTP fixture.');
     }
-
-    if (in_array('https', stream_get_wrappers(), true)) {
-        same(true, stream_wrapper_unregister('https'));
-    }
-    same(true, stream_wrapper_register('https', OfflineStream::class));
-    $api = new BotApi('offline');
-    same(9, $api->getWebhookInfo());
-    OfflineStream::$status = 503;
     try {
-        $api->getWebhookInfo();
-    } catch (HttpException $e) {
-        same(503, $e->getCode());
-        echo PHP_VERSION . " streams passed\n";
-        exit;
+        $baseUrl = trim((string) fgets($pipes[1]));
+        same(true, str_starts_with($baseUrl, 'http://127.0.0.1:'));
+        $api = new class($baseUrl) extends BotApi {
+            public function __construct(string $baseUrl)
+            {
+                $this->baseUrl = $baseUrl;
+                parent::__construct('offline');
+            }
+        };
+        same(9, $api->getWebhookInfo());
+        try {
+            $api->getWebhookInfo();
+            throw new RuntimeException('Expected HTTP error.');
+        } catch (HttpException $e) {
+            same(503, $e->getCode());
+        }
+
+        // Also exercise the backport on PHP versions that normally use the SDK.
+        $legacy = new LegacyApi('offline', $baseUrl);
+        same(429, $legacy->call('getWebhookInfo', [])->statusCode);
+    } finally {
+        fclose($pipes[1]);
+        $exitCode = proc_close($server);
     }
-    throw new RuntimeException('Expected HTTP error.');
+    same(0, $exitCode);
+    echo PHP_VERSION . " streams passed\n";
+    exit;
 }
 
 // Replace the SDK's lowest-level cURL adapter before either implementation can load it.

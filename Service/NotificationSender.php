@@ -108,7 +108,7 @@ class NotificationSender extends AbstractService
 
         if ($this->strlen($text) > self::MAX_MESSAGE_LENGTH)
         {
-            $text = rtrim($this->substr($text, 0, self::MAX_MESSAGE_LENGTH - 3)) . '...';
+            $text = rtrim($this->substr($text, 0, self::MAX_MESSAGE_LENGTH - 3), " \n\r\t\v\0") . '...';
         }
 
         return [$text, $parseMode];

@@ -18,9 +18,9 @@ Maintained Telegram login, notification, and two-factor integration for XenForo.
 - Includes importer support for the original SourceModders Telegram add-ons.
 - Bundles compatibility classes and the `phptg/bot-api` Composer dependency required by the add-on.
 
-## Version 3.1.2
+## Version 3.1.3
 
-This package merges the maintained Telegram core, notification, and two-factor functionality into a single `[VersoBit] Telegram` XenForo add-on.
+This package merges the maintained Telegram core, notification, and two-factor functionality into a single `[VersoBit] Telegram` XenForo add-on, with PHP 8.0–8.6 compatibility and a guard in `HtmlPurifier::stripAttributes()` for empty or malformed HTML fragments without a `<body>` node.
 
 ## Installation
 

@@ -152,7 +152,7 @@ class HtmlPurifier extends AbstractService
      */
     public function render()
     {
-        return trim($this->text);
+        return trim($this->text, " \n\r\t\v\0");
     }
 
     /**

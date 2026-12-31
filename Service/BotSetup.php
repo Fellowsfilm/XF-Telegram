@@ -73,7 +73,7 @@ class BotSetup extends AbstractService
             return $text;
         }
 
-        return rtrim($this->substr($text, 0, max(0, $maxLength - 3))) . '...';
+        return rtrim($this->substr($text, 0, max(0, $maxLength - 3)), " \n\r\t\v\0") . '...';
     }
 
     protected function strlen($text)

@@ -149,7 +149,7 @@ class Listener
 
     protected static function isAuthStartMessage(Message $message)
     {
-        return (bool) preg_match('/^\/start(?:@\S+)?\s+smodders_tgcore__authenticate$/', trim((string) $message->getText()));
+        return (bool) preg_match('/^\/start(?:@\S+)?\s+smodders_tgcore__authenticate$/', trim((string) $message->getText(), " \n\r\t\v\0"));
     }
 
     protected static function isPrivateMessage(Message $message)

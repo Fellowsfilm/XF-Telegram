@@ -13,6 +13,10 @@
         "Report An Issue": "https://github.com/Fellowsfilm/XF-Telegram/issues"
     },
     "require": {
+        "php": [
+            "8.0.0",
+            "64-bit PHP 8.0.0+"
+        ],
         "XF": [
             2010010,
             "XenForo v2.1.0+"

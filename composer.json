@@ -7,11 +7,13 @@
         "phptg/bot-api": "^0.21"
     },
     "autoload": {
+        "files": ["Compat/platform.php"],
         "psr-4": {
             "TelegramBot\\Api\\": "Compat/TelegramBot/Api/"
         }
     },
     "config": {
+        "platform-check": false,
         "allow-plugins": {}
     }
 }

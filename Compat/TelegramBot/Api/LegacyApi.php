@@ -95,8 +95,6 @@ final class LegacyApi
 
     private function postStream(string $url, string $body, array $headers): array
     {
-        global $http_response_header;
-
         $context = stream_context_create(['http' => [
             'method' => 'POST',
             'header' => $headers,
@@ -112,7 +110,10 @@ final class LegacyApi
             restore_error_handler();
         }
 
-        $status = preg_match('#HTTP/\d+\.\d+ (\d+)#', $http_response_header[0], $matches) ? (int) $matches[1] : 0;
+        $responseHeaders = function_exists('http_get_last_response_headers')
+            ? http_get_last_response_headers()
+            : ($http_response_header ?? []);
+        $status = preg_match('#HTTP/\d+\.\d+ (\d+)#', $responseHeaders[0] ?? '', $matches) ? (int) $matches[1] : 0;
 
         return [$status, $response];
     }

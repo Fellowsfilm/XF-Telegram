@@ -217,4 +217,8 @@ failure($api, 429, '{"ok":false,"parameters":{"retry_after":"12"}}', HttpExcepti
 OfflineCurl::$fail = true;
 failure($api, 0, '', HttpException::class, 'CURL error: offline', 28);
 
+if (class_exists(DOMDocument::class)) {
+    require __DIR__ . '/html-purifier.php';
+}
+
 echo PHP_VERSION . ' ' . ($argv[1] ?? 'composer') . ' ' . $api->implementation() . " passed\n";

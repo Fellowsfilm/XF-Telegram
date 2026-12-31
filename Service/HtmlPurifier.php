@@ -136,6 +136,10 @@ class HtmlPurifier extends AbstractService
         }
 
         $body = $dom->getElementsByTagName('body')->item(0);
+        if (!$body)
+        {
+            return $this;
+        }
         $this->walkNode($body);
 
         $newDom = $this->getNewDom();
